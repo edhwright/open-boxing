@@ -3,6 +3,7 @@
 import dayjs from "dayjs";
 import type { Bout, Boxer, Champion, Reign } from "../../../../types";
 import { pageReference, type PageReference } from "../../../../references";
+import type { Notes } from "./notes";
 
 const isChampion = (boxer: Boxer): boxer is Champion => (boxer as Champion).championId !== undefined;
 
@@ -157,9 +158,11 @@ const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const byWeightThenOrg = (a: ChampionReign, b: ChampionReign) =>
 	weightOrder.indexOf(a.weight) - weightOrder.indexOf(b.weight) || orgOrder.indexOf(a.org.abbreviation) - orgOrder.indexOf(b.org.abbreviation);
 
-// "Jack Dempsey held the IBU, NYSAC, WBA and The Ring heavyweight world titles between 1919 and 1926. Dempsey fought
-// 8 world title bouts, winning 6 and losing 2." The short name, not a pronoun, starts the second sentence. As parts, so
-// the page can show each world title as a highlighted link to its page; `org` is set on a world title's part
+// The introduction under a champion's name: what they hold now or held, then what stands out about them (see
+// notes.ts), e.g. "Naoya Inoue is the undisputed super bantamweight world champion. Inoue has held world titles in 4
+// weight classes since 2012. Inoue was also the undisputed bantamweight world champion from 2022 to 2023. …" The
+// short name, not a pronoun, starts each sentence after the first. As parts, so the page can show each world title as
+// a highlighted link to its page; `org` is set on a world title's part
 export interface SummaryPart {
 	text: string;
 	org?: string;
@@ -168,41 +171,126 @@ export interface SummaryPart {
 const slug = (s: string) => s.replaceAll(" ", "-").toLowerCase();
 // WBA Super is on the WBA's page
 const titlePage = (org: string, weight: string) => `/${slug(weight)}/${slug(org === "WBAS" ? "WBA" : org)}/`;
+const join = <T>(items: T[][], last = " and "): T[] => items.flatMap((x, i) => (i === 0 ? x : [{ text: i === items.length - 1 ? last : ", " } as T, ...x]));
+const orgLink = (org: Org, weight: string): SummaryPart => ({ text: org.short, org: org.abbreviation, href: titlePage(org.abbreviation, weight) });
+// "the WBC and The Ring super featherweight world titles", without doubling "the" before The Ring; `the` false for
+// "reign as WBC heavyweight world champion"
+const named = (titles: { org: Org; weight: string }[], noun: "title" | "champion", the = true): SummaryPart[] => [
+	...(the && !titles[0].org.short.startsWith("The ") ? [{ text: "the " }] : []),
+	...join(titles.map((t) => [orgLink(t.org, t.weight)])),
+	{ text: ` ${titles[0].weight.toLowerCase()} world ${noun === "title" && titles.length > 1 ? "titles" : noun}` },
+];
+// "in 2022", "from 2022 to 2023", "since 2022"
+const span = (begins: string, ends: string | null, since = "since") => {
+	const [a, b] = [dayjs(begins).year(), ends && dayjs(ends).year()];
+	return b === null ? `${since} ${a}` : a === b ? `in ${a}` : `from ${a} to ${b}`;
+};
 
-export function summary(champion: Champion, reigns: ChampionReign[], bouts: ChampionBout[]): SummaryPart[] {
+export function summary(champion: Champion, reigns: ChampionReign[], bouts: ChampionBout[], notes: Notes): SummaryPart[] {
+	const short = champion.name.short;
+	const parts: SummaryPart[] = [];
+	const sentence = (...p: SummaryPart[]) => parts.push(...(parts.length ? [{ text: " " }] : []), ...p);
 	const titles = [...new Map([...reigns].sort(byWeightThenOrg).map((r) => [`${r.org.abbreviation}:${r.weight}`, r])).values()];
 	const groups = Map.groupBy(titles, (r) => r.weight);
-	const join = <T>(items: T[][], last = " and "): T[] => items.flatMap((x, i) => (i === 0 ? x : [{ text: i === items.length - 1 ? last : ", " } as T, ...x]));
-	// "the WBC and The Ring super featherweight world titles", without doubling "the" before The Ring
-	const named = (rs: ChampionReign[]): SummaryPart[] => [
-		...(rs[0].org.short.startsWith("The ") ? [] : [{ text: "the " }]),
-		...join(rs.map((r) => [{ text: r.org.short, org: r.org.abbreviation, href: titlePage(r.org.abbreviation, r.weight) }])),
-		{ text: ` ${rs[0].weight.toLowerCase()} world ${rs.length === 1 ? "title" : "titles"}` },
-	];
-	// up to three weight classes are named in full, with the years; more read as a range, lightest to heaviest
-	const weights = [...groups.keys()];
+	const current = reigns.filter((r) => r.ends === null).sort(byWeightThenOrg);
+	const undisputedNow = new Set(notes.undisputed.filter((u) => u.ends === null).map((u) => u.weight));
 	const first = dayjs(reigns.map((r) => r.begins).sort()[0]).year();
-	const current = reigns.some((r) => r.ends === null);
+
+	// what they hold now: "Dmitry Bivol is the current WBA Super, IBF, WBO and The Ring light heavyweight world
+	// champion", or "The Ring's current" when it is the only title
+	if (current.length) {
+		const now = [...Map.groupBy(current, (r) => r.weight)].map(([weight, rs]): SummaryPart[] =>
+			undisputedNow.has(weight)
+				? [{ text: `the current undisputed ${weight.toLowerCase()} world champion` }]
+				: rs.length === 1 && rs[0].org.abbreviation === "RING"
+					? [orgLink(rs[0].org, weight), { text: `'s current ${weight.toLowerCase()} world champion` }]
+					: [{ text: "the current " }, ...named(rs, "champion", false)],
+		);
+		sentence({ text: `${fullName(champion)} is ` }, ...join(now), { text: "." });
+	}
+
+	// what they have held: up to three weight classes are named in full; more read as a count. A champion who still
+	// holds every title they have won gets only the year they won the first
+	const allCurrent = current.length === reigns.length;
 	const last = dayjs(reigns.map((r) => r.ends ?? "").sort().at(-1)).year();
-	const when = current ? `since ${first}` : first === last ? `in ${first}` : `between ${first} and ${last}`;
+	const when = current.length ? `since ${first}` : first === last ? `in ${first}` : `between ${first} and ${last}`;
+	const weights = [...groups.keys()];
 	const held: SummaryPart[] =
 		weights.length <= 3
-			? [...join([...groups.values()].map(named)), { text: ` ${when}` }]
-			: [{ text: `${plural(titles.length, "world title")} across ${weights.length} weight classes, from ${weights.at(-1)!.toLowerCase()} to ${weights[0].toLowerCase()}` }];
+			? join([...groups.values()].map((rs) => named(rs, "title")))
+			: [
+					{
+						// the most weight classes of anyone, if theirs
+						text: `${plural(titles.length, "world title")} across ${weights.length} weight classes${notes.mostWeights ? (notes.mostWeights.joint ? ", the joint most of any boxer," : ", more than any other boxer,") : ","} from ${weights.at(-1)!.toLowerCase()} to ${weights[0].toLowerCase()},`,
+					},
+				];
+	// a current champion's career by weight class, lightest first: "Since 2014 Inoue has held world titles at light
+	// flyweight, super flyweight, bantamweight and super bantamweight"
+	const atWeights = listJoin(weights.toReversed().map((w) => w.toLowerCase()));
+	const most = notes.mostWeights ? `${weights.length} weight classes, ${notes.mostWeights.joint ? "the joint most of any boxer" : "more than any other boxer"}: ` : "";
+	if (!current.length) sentence({ text: `${fullName(champion)} held ` }, ...held, { text: ` ${when}.` });
+	else if (allCurrent) sentence({ text: `${short} has held ${titles.length === 1 ? "the title" : "these titles"} since ${first}.` });
+	else sentence({ text: `Since ${first} ${short} has held world titles at ${most}${atWeights}.` });
 
-	const finished = bouts.filter((b) => b.result !== "scheduled");
-	const count = (r: Result) => finished.filter((b) => b.result === r).length;
-	const outcomes = [
-		count("won") && `winning ${count("won")}`,
-		count("lost") && `losing ${count("lost")}`,
-		count("draw") && `drawing ${count("draw")}`,
-		count("nc") && `with ${plural(count("nc"), "no contest")}`,
-	].filter(Boolean) as string[];
+	// undisputed, apart from where the first sentence says so: "Inoue was also the undisputed bantamweight world
+	// champion from 2022 to 2023"
+	const before = [...Map.groupBy(notes.undisputed.filter((u) => !undisputedNow.has(u.weight)), (u) => u.weight)].map(([weight, us]) => ({
+		weight,
+		when: span(us[0].begins, us.at(-1)!.ends),
+	}));
+	const also = undisputedNow.size ? "also " : "";
+	if (before.length === 1) sentence({ text: `${short} was ${also}the undisputed ${before[0].weight.toLowerCase()} world champion ${before[0].when}.` });
+	else if (before.length > 1) sentence({ text: `${short} was ${also}undisputed world champion at ${listJoin(before.map((b) => `${b.weight.toLowerCase()} (${b.when.replace(/^(from|in) /, "").replace(" to ", "–")})`))}.` });
 
-	const parts: SummaryPart[] = [];
-	if (reigns.length) parts.push({ text: `${fullName(champion)} ${current ? "has held" : "held"} ` }, ...held, { text: "." });
-	if (finished.length)
-		parts.push({ text: `${parts.length ? " " : ""}${champion.name.short} ${current ? "has fought" : "fought"} ${plural(finished.length, "world title bout")}${outcomes.length ? `, ${listJoin(outcomes)}` : ""}.` });
+	// the longest reign at a weight class: "Joe Louis's reign as NYSAC, WBA and The Ring heavyweight world champion,
+	// from 1937 to 1949, is the longest at heavyweight"
+	for (const l of notes.longest)
+		sentence(
+			{ text: `${short}'s reign as ` },
+			...named(l.orgs.toSorted((a, b) => orgOrder.indexOf(a.abbreviation) - orgOrder.indexOf(b.abbreviation)).map((org) => ({ org, weight: l.weight })), "champion", false),
+			{ text: `, ${span(l.begins, l.ends)}, ${l.ends === null ? "is" : "was"} the longest of any world champion at ${l.weight.toLowerCase()}.` },
+		);
+
+	// the first champion of a world title: "Liston was the first WBC heavyweight world champion", and "The Ring's
+	// first" rather than "the first The Ring"
+	if (notes.firsts.length) {
+		const ring = notes.firsts.filter((t) => t.org.abbreviation === "RING");
+		const others = [...Map.groupBy(notes.firsts.filter((t) => t.org.abbreviation !== "RING"), (t) => t.weight).values()];
+		const phrases: SummaryPart[][] = [
+			...others.map((ts) => [{ text: "the first " }, ...named(ts, "champion", false)]),
+			...ring.map((t) => [orgLink(t.org, t.weight), { text: `'s first ${t.weight.toLowerCase()} world champion` }]),
+		];
+		sentence({ text: `${short} was ` }, ...join(phrases), { text: "." });
+	}
+
+	// The Ring's annual pound for pound ratings
+	const p4p = notes.p4p;
+	if (p4p) {
+		const ratings = "The Ring's annual pound for pound ratings";
+		// "in 2022", "in 2022 and 2024", "from 2022 to 2025" when the years run on, else "in 5 years, first in 2005"
+		const ys = p4p.years;
+		const run = ys.length > 2 && ys.at(-1)! - ys[0] === ys.length - 1;
+		const years = run ? `from ${ys[0]} to ${ys.at(-1)}` : ys.length <= 3 ? `in ${listJoin(ys.map(String))}` : `in ${ys.length} years between ${ys[0]} and ${ys.at(-1)}`;
+		// "aged 28", or "aged 30 to 33" over the years
+		const [youngest, oldest] = [Math.min(...p4p.ages), Math.max(...p4p.ages)];
+		const aged = youngest === oldest ? `aged ${youngest}` : `aged ${youngest} to ${oldest}`;
+		if (p4p.best === 1) sentence({ text: `${short} was No. 1 in ${ratings} ${years}, ${aged}.` });
+		else sentence({ text: `${short}'s highest place in ${ratings} was No. ${p4p.best}, ${years}.` });
+	}
+
+	// an unusually young or old first world title, and how: "Inoue first became a world champion aged 20, after winning
+	// the WBC light flyweight world title by beating Adrian Hernandez"
+	const age = notes.firstTitleAge;
+	if (age) {
+		const begins = reigns.map((r) => r.begins).sort()[0];
+		const won = [...new Map(reigns.filter((r) => r.begins === begins).sort(byWeightThenOrg).map((r) => [`${r.org.abbreviation}:${r.weight}`, r])).values()];
+		const bout = bouts.find((b) => b.date === begins && b.result === "won");
+		sentence(
+			{ text: `${short} first became a world champion aged ${age.age}${age.youngest ? ", younger than any other world champion," : age.oldest ? ", older than any other world champion," : ""} ` },
+			...(bout ? [{ text: "after winning " }, ...named(won, "title"), { text: ` by beating ${bout.opponent}.` }] : [{ text: "with " }, ...named(won, "title"), { text: "." }]),
+		);
+	}
+
 	return parts;
 }
 

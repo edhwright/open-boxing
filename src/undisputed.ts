@@ -38,3 +38,8 @@ export function undisputedTitles(championIds: number[], weightClass: string, dat
 export function undisputedNow(weightClass: string): string[] {
 	return periods.find((p) => p.weightClass === weightClass && p.ends === null)?.titles ?? [];
 }
+
+// a champion's undisputed periods, oldest first
+export function undisputedPeriods(championId: number) {
+	return periods.filter((p) => p.championId === championId).sort((a, b) => a.begins.localeCompare(b.begins));
+}

@@ -7,6 +7,7 @@ import TimelineSection from "../../../timeline/TimelineSection.astro";
 import { reignsTimeline } from "./_components/reignsTimeline";
 import ChampionTimeline from "./_components/ChampionTimeline.svelte";
 import { championBouts, championReigns, figures, summary } from "./_components/champion";
+import { championNotes } from "./_components/notes";
 import { getAllChampions, getChampionReigns, getChampionBouts, getChampionRankings } from "../../../db";
 import { getAllFeaturedBoutPreviews, filterFeaturedBoutPreviewsByChampion, isChampion, slugify } from "../../../utils";
 import { undisputedTitles } from "../../../undisputed";
@@ -68,7 +69,7 @@ const archive = featuredBoutPreviews.map((preview) => ({
 }));
 const articles = Object.fromEntries(archive.map((a) => [a.date, { href: a.href, count: a.count }]));
 
-const about = summary(champion, reignData, boutData);
+const about = summary(champion, reignData, boutData, await championNotes(champion.championId, champion.born, rankings, today));
 // for search results: what they held, then their record in world title bouts
 const finishedBouts = boutData.filter((b) => b.result !== "scheduled");
 const tally = (r: string) => finishedBouts.filter((b) => b.result === r).length;
