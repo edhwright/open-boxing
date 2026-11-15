@@ -307,13 +307,25 @@ export function figures(reigns: ChampionReign[], bouts: ChampionBout[], today: s
 		{ value: `${count("won")}–${count("lost")}${draws ? `–${draws}` : ""}`, label: `Record in world title bouts (won–lost${draws ? "–drawn)" : ")"}` },
 		{ value: String(titles.size), label: "World titles held" },
 	];
-	const longest = [...reigns].sort((a, b) => dayjs(b.ends ?? today).diff(b.begins, "day") - dayjs(a.ends ?? today).diff(a.begins, "day"))[0];
+	// the longest unbroken stretch holding any world title, as the weight class pages count their longest reigns: titles
+	// held at the same time, or one taking over from another within a day, are one stretch, at any weight
+	type Stretch = { begins: string; to: string; ongoing: boolean };
+	const stretches: Stretch[] = [];
+	for (const r of [...reigns].sort((a, b) => a.begins.localeCompare(b.begins))) {
+		const to = r.ends ?? today;
+		const last = stretches.at(-1);
+		if (last && dayjs(r.begins).diff(last.to, "day") <= 1) {
+			if (to > last.to) last.to = to;
+			last.ongoing ||= !r.ends;
+		} else stretches.push({ begins: r.begins, to, ongoing: !r.ends });
+	}
+	const longest = stretches.sort((a, b) => dayjs(b.to).diff(b.begins, "day") - dayjs(a.to).diff(a.begins, "day"))[0];
 	if (longest) {
-		const months = dayjs(longest.ends ?? today).diff(longest.begins, "month");
-		const value = months < 1 ? plural(dayjs(longest.ends ?? today).diff(longest.begins, "day"), "day") : [months >= 12 && plural(Math.floor(months / 12), "year"), months % 12 && plural(months % 12, "month")].filter(Boolean).join(", ");
-		const [from, to] = [dayjs(longest.begins).year(), longest.ends ? dayjs(longest.ends).year() : "present"];
+		const months = dayjs(longest.to).diff(longest.begins, "month");
+		const value = months < 1 ? plural(dayjs(longest.to).diff(longest.begins, "day"), "day") : [months >= 12 && plural(Math.floor(months / 12), "year"), months % 12 && plural(months % 12, "month")].filter(Boolean).join(", ");
+		const [from, to] = [dayjs(longest.begins).year(), longest.ongoing ? "present" : dayjs(longest.to).year()];
 		const years = from === to ? String(from) : `${from}–${to}`;
-		stats.push({ value, label: `Longest world title reign (${longest.org.short} ${longest.weight.toLowerCase()}, ${years})` });
+		stats.push({ value, label: `Longest unbroken spell as world champion (${years})` });
 	}
 	return stats;
 }
