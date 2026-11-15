@@ -44,7 +44,7 @@
 		</thead>
 		<tbody>
 			{#each rows as row}
-				<tr class="border-b border-rule">
+				<tr class="border-b border-rule last:border-b-0">
 					<th scope="row" class="py-3 pr-3 text-left align-top font-semibold">
 						<a href={row.weight.href}>{row.weight.class}</a>
 						<span class="block text-xs font-normal text-muted">{row.weight.lb} lb</span>
@@ -61,7 +61,7 @@
 <!-- phones: one block per weight class, a row per world title; the undisputed rows sit together as one gold block -->
 <div class="min-[861px]:hidden">
 	{#each rows as row}
-		<section class="border-b border-rule py-4">
+		<section class="border-b border-rule py-4 last:border-b-0">
 			<h3 class="mb-2 flex items-baseline justify-between gap-3 font-semibold">
 				<a href={row.weight.href}>{row.weight.class}</a>
 				<span class="text-xs font-normal text-muted">{row.weight.lb} lb</span>

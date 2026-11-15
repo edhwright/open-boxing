@@ -150,7 +150,8 @@ const articles = Object.fromEntries(archive.map((a) => [a.date, { href: a.href, 
 					{current.map((c, i) => (
 						<li
 							class:list={[
-								"flex flex-col gap-2.5 border-b border-rule py-4 max-[760px]:grid max-[760px]:grid-cols-[112px_minmax(0,1fr)] max-[760px]:gap-3 max-[760px]:px-2 max-[760px]:py-3",
+								// no rule under the row of champions; phones, a row per title, keep one between titles
+								"flex flex-col gap-2.5 py-4 max-[760px]:border-b max-[760px]:border-rule max-[760px]:last:border-b-0 max-[760px]:grid max-[760px]:grid-cols-[112px_minmax(0,1fr)] max-[760px]:gap-3 max-[760px]:px-2 max-[760px]:py-3",
 								// the first column sits on the page's edge, unless it is gold and needs room inside its edge
 								i === 0 && !c.gold ? "pr-3" : "px-3",
 								c.gold && "bg-gold/40",

@@ -27,6 +27,10 @@ const style = `[data-decade]{display:none}[data-refs]{display:none}[data-timelin
 // 10px bars 4px apart, placed in their organisation's grid column
 const beltColumns = `repeat(${columns.length}, 10px)`;
 const text = (parts: Part[]) => parts;
+// the timeline's very last row loses its divider once every reign has ended, as no belt runs on past it
+const lastRows = decades.at(-1)?.rows;
+const lastRow = lastRows?.at(-1);
+const closed = !!lastRow && !lastRow.belts.some((state) => state === "held" || state === "begins");
 ---
 
 <section aria-labelledby="timeline" data-timeline>
@@ -71,7 +75,7 @@ const text = (parts: Part[]) => parts;
 		decades.map(({ decade, rows }) => (
 			<ol data-decade={decade} style={`--belts: ${columns.length * 14 - 4}px; --belt-columns: ${beltColumns}`}>
 				{rows.map((row) => (
-					<li class="tl-row">
+					<li class:list={["tl-row", closed && row === lastRow && "tl-row-closed"]}>
 						<span aria-hidden="true" class="tl-belts">
 							{row.belts.map((state, i) => state && <span class={`belt belt-${state} ${tints[columns[i]]}`} style={`grid-column:${i + 1}`} />)}
 						</span>
@@ -154,6 +158,9 @@ const text = (parts: Part[]) => parts;
 	/* the divider runs under the belt columns too; phones leave the belt columns out */
 	.tl-row {
 		@apply grid grid-cols-[var(--belts)_72px_minmax(0,1fr)] gap-x-4 border-b border-rule max-[760px]:grid-cols-[72px_minmax(0,1fr)] max-[760px]:gap-x-3;
+	}
+	.tl-row-closed {
+		@apply border-b-0;
 	}
 	.tl-belts {
 		@apply grid grid-cols-(--belt-columns) items-start gap-x-1 max-[760px]:hidden;
