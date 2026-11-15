@@ -81,6 +81,8 @@ export interface Model {
 	legend?: string;
 	// a champion's date of birth: the axis then shows their age under each date
 	born?: string;
+	// a dotted line down the lanes at the start of each year, while the years are far enough apart to read
+	yearLines?: boolean;
 }
 
 // the National Boxing Association renamed itself the World Boxing Association: its world titles carry on, in the WBA's
@@ -99,6 +101,8 @@ const monthYear = (t: number) => {
 };
 const span = (model: Model): [number, number] => [ms(model.full[0]), ms(model.full[1])];
 const full = span;
+// whether the view takes in the whole span, give or take a day: the year picker then has nowhere to go
+const showsAll = (model: Model, domain: [number, number]) => domain[0] <= span(model)[0] + DAY && domain[1] >= span(model)[1] - DAY;
 const endOf = (model: Model, bar: Bar) => (bar.end ? ms(bar.end) : ms(model.today));
 
 // a bar's label: the whole name if it fits, else the surname, else nothing
@@ -201,6 +205,16 @@ function ageOn(born: string, t: Date) {
 	return t.getFullYear() - y - (t.getMonth() + 1 < m || (t.getMonth() + 1 === m && t.getDate() < d) ? 1 : 0);
 }
 
+// the year lines: one at each 1st January in view, unless they would be closer than 6px
+function yearLinesHTML(domain: [number, number], width: number) {
+	const first = new Date(domain[0]).getUTCFullYear() + 1;
+	const last = new Date(domain[1]).getUTCFullYear();
+	if (((Date.UTC(2001, 0, 1) - Date.UTC(2000, 0, 1)) / (domain[1] - domain[0])) * width < 6) return "";
+	let html = "";
+	for (let y = first; y <= last; y++) html += `<span style="left:${(((Date.UTC(y, 0, 1) - domain[0]) / (domain[1] - domain[0])) * 100).toFixed(3)}%"></span>`;
+	return html;
+}
+
 // d3's tick choice and multi-scale format for the range: decades, years, then months as you zoom in. With a date of
 // birth, each label has the age under it
 function axisHTML(domain: [number, number], width: number, born?: string) {
@@ -274,7 +288,7 @@ export function figureHTML(model: Model, domain: [string, string], width = 1100)
 <div class="tl-toolbar">
 	<div>${model.heading ?? ""}<p class="tl-range" data-range aria-live="polite">${monthYear(d[0])} – ${monthYear(d[1])}</p></div>
 	<div role="group" aria-label="Move through time" class="tl-buttons">
-		<label class="tl-jump"><span>Go to</span><select data-jump>${years.map((y) => `<option${y === thisYear ? " selected" : ""}>${y}</option>`).join("")}</select></label>
+		<label class="tl-jump"><span>Go to</span><select data-jump${showsAll(model, d) ? " disabled" : ""}>${years.map((y) => `<option${y === thisYear ? " selected" : ""}>${y}</option>`).join("")}</select></label>
 		<button type="button" class="zoom-button" data-act="start" aria-label="Start">${icon("M7 6v12M17 6l-6 6 6 6")}</button>
 		<button type="button" class="zoom-button" data-act="earlier" aria-label="Earlier">${icon("M15 6l-6 6 6 6")}</button>
 		<button type="button" class="zoom-button" data-act="later" aria-label="Later">${icon("M9 6l6 6-6 6")}</button>
@@ -286,7 +300,7 @@ export function figureHTML(model: Model, domain: [string, string], width = 1100)
 </div>
 <div class="tl-figure">
 	<div class="tl-labels">${model.markers?.length ? `<div class="tl-notes-pad"></div>` : ""}${labels}<div class="tl-axis-pad"></div></div>
-	<div class="tl-plot" data-plot>${model.markers?.length ? `<div class="tl-notes"></div><div class="tl-markers" data-markers>${markersHTML(model, d)}</div>` : ""}${tracks}<div class="tl-axis" data-axis>${axisHTML(d, width, model.born)}</div></div>
+	<div class="tl-plot" data-plot>${model.yearLines ? `<div class="tl-years" data-years aria-hidden="true">${yearLinesHTML(d, width)}</div>` : ""}${model.markers?.length ? `<div class="tl-notes"></div><div class="tl-markers" data-markers>${markersHTML(model, d)}</div>` : ""}${tracks}<div class="tl-axis" data-axis>${axisHTML(d, width, model.born)}</div></div>
 	<div class="tl-tip" data-tip role="tooltip" hidden><p class="tl-tip-date"></p><p class="tl-tip-text"></p><p class="tl-tip-detail"></p></div>
 </div>
 <div class="tl-overview-row">
@@ -310,6 +324,7 @@ export function mount(root: HTMLElement, model: Model, initial: [string, string]
 	const brushSvg = figure.querySelector<SVGSVGElement>("[data-brush]")!;
 	const jump = figure.querySelector<HTMLSelectElement>("[data-jump]")!;
 	const markers = figure.querySelector<HTMLElement>("[data-markers]");
+	const yearLines = figure.querySelector<HTMLElement>("[data-years]");
 	const full = span(model);
 
 	let width = plot.clientWidth || 1000;
@@ -329,6 +344,8 @@ export function mount(root: HTMLElement, model: Model, initial: [string, string]
 		onview?.([iso(domain[0]), iso(domain[1])]);
 		model.lanes.forEach((lane, l) => (tracks[l].innerHTML = trackHTML(model, lane, l, domain, width)));
 		axis.innerHTML = axisHTML(domain, width, model.born);
+		if (yearLines) yearLines.innerHTML = yearLinesHTML(domain, width);
+		jump.disabled = showsAll(model, domain);
 		if (markers) markers.innerHTML = markersHTML(model, domain);
 		declutter(markers);
 		range.textContent = `${monthYear(domain[0])} – ${monthYear(domain[1])}`;

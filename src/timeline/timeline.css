@@ -28,6 +28,10 @@
 	font-size: 14px;
 	color: var(--color-muted);
 }
+.tl-jump select:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
 .tl-jump select {
 	height: 36px;
 	padding: 0 28px 0 10px;
@@ -93,6 +97,7 @@
 }
 .tl-label:first-child,
 .tl-track:first-child,
+.tl-years + .tl-track,
 .tl-heavy {
 	border-top: 2px solid var(--color-ink);
 }
@@ -209,6 +214,25 @@
 .tl-tick-age {
 	display: block;
 	color: var(--color-muted);
+}
+/* the year lines (a champion's timeline): dotted, down the lanes from the first to the axis, under the bars as they
+   come first in the plot */
+.tl-years {
+	position: absolute;
+	inset: 0 0 34px;
+	pointer-events: none;
+}
+.tl-years:has(~ .tl-notes) {
+	top: 26px;
+}
+.tl-ages .tl-years {
+	bottom: 50px;
+}
+.tl-years span {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	border-left: 1px dotted color-mix(in srgb, var(--color-ink) 30%, transparent);
 }
 /* a marked moment: a dashed line down the lanes, its note in a row above them */
 .tl-notes-pad,
@@ -394,7 +418,8 @@
 	background: var(--color-cream);
 }
 .tl-sticky .tl-label:first-child,
-.tl-sticky .tl-track:first-child {
+.tl-sticky .tl-track:first-child,
+.tl-sticky .tl-years + .tl-track {
 	border-top: 0;
 }
 .tl-sticky .tl-axis,

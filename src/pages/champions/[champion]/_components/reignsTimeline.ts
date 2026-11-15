@@ -36,6 +36,7 @@ export function reignsTimeline(reigns: ChampionReign[], bouts: ChampionBout[], b
 		full: [`${first}-01-01`, `${last}-01-01`],
 		today,
 		born,
+		yearLines: true,
 		laneHeight: 48,
 		labelWidth: 232,
 		phoneLabelWidth: 112,
