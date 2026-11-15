@@ -12,7 +12,7 @@ reign_id,begins,ends,end_reason,champion_id,name,current,title
 11,1913-10-11,1914-04-07,,10,George Chip,,IBU-Middleweight-160
 12,1913-10-11,1914-04-07,,10,George Chip,,NYSAC-Middleweight-160
 13,1913-12-01,1915-04-05,,1,Jack Johnson,,IBU-Heavyweight-175+
-14,1914-01-26,1914-10-01,,11,Percy Jones,,IBU-Flyweight-112
+14,1914-01-26,1914-10-19,stripped,11,Percy Jones,,IBU-Flyweight-112
 15,1914-04-07,1917-11-14,,12,Al McCoy,,IBU-Middleweight-160
 16,1914-04-07,1917-11-14,,12,Al McCoy,,NYSAC-Middleweight-160
 17,1914-06-09,1917-01-09,,13,Kid Williams,,IBU-Bantamweight-118
@@ -77,10 +77,10 @@ reign_id,begins,ends,end_reason,champion_id,name,current,title
 76,1923-06-02,1923-07-26,,36,Eugene Criqui,,IBU-Featherweight-126
 77,1923-06-02,1923-07-26,,36,Eugene Criqui,,NYSAC-Featherweight-126
 78,1923-06-06,1923-07-27,,37,Dave Shade,,NYSAC-Welterweight-147
-79,1923-06-18,1925-07-14,,38,Pancho Villa,,IBU-Flyweight-112
+79,1923-06-18,1925-07-14,died,38,Pancho Villa,,IBU-Flyweight-112
 80,1923-06-18,1925-07-04,,38,Pancho Villa,,NYSAC-Flyweight-112
-81,1923-06-18,1925-07-14,,38,Pancho Villa,,RING-Flyweight-112
-82,1923-06-18,1925-07-14,,38,Pancho Villa,,WBA-Flyweight-112
+81,1923-06-18,1925-07-14,died,38,Pancho Villa,,RING-Flyweight-112
+82,1923-06-18,1925-07-14,died,38,Pancho Villa,,WBA-Flyweight-112
 83,1923-07-26,1924-08-01,,29,Johnny Dundee,,IBU-Featherweight-126
 84,1923-07-26,1924-08-20,,29,Johnny Dundee,,NYSAC-Featherweight-126
 85,1923-07-27,1923-10-08,,39,Jimmy Jones,,NYSAC-Welterweight-147
