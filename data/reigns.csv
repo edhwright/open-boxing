@@ -2717,7 +2717,7 @@ reign_id,begins,ends,end_reason,champion_id,name,current,title
 2716,2015-11-21,2018-06-01,,1201,Canelo Alvarez,,RING-Middleweight-160
 2717,2015-11-21,2016-05-18,,1201,Canelo Alvarez,,WBC-Middleweight-160
 2718,2015-11-21,2017-01-28,,1334,Francisco Vargas,,WBC-Super Featherweight-130
-2719,2015-11-28,2015-12-08,,1335,Tyson Fury,,IBF-Heavyweight-200+
+2719,2015-11-28,2015-12-08,stripped,1335,Tyson Fury,,IBF-Heavyweight-200+
 2720,2015-11-28,2018-02-01,,1335,Tyson Fury,,RING-Heavyweight-200+
 2721,2015-11-28,2016-10-12,,1335,Tyson Fury,,WBAS-Heavyweight-200+
 2722,2015-11-28,2016-10-12,,1335,Tyson Fury,,WBO-Heavyweight-200+
