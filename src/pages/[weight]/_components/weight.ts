@@ -280,6 +280,8 @@ export function longestReigns(reigns: PageReign[], bouts: PageBout[], forTitle: 
 	const days = (r: Run) => dayjs(r.to).diff(r.begins, "day");
 	let ranked = runs.sort((x, y) => days(y) - days(x));
 	if (!forTitle) ranked = ranked.filter((r, i) => ranked.findIndex((o) => o.championId === r.championId) === i).slice(0, 10);
+	// a world title page lists its 20 longest reigns
+	else ranked = ranked.slice(0, 20);
 	// a successful defence: a world title bout won by the champion, for a title they held going into it. A bout for
 	// two of their titles is one defence
 	const defences = (r: Run) =>
