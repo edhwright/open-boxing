@@ -16,7 +16,7 @@ reign_id,begins,ends,end_reason,champion_id,name,current,title
 15,1914-04-07,1917-11-14,,12,Al McCoy,,IBU-Middleweight-160
 16,1914-04-07,1917-11-14,,12,Al McCoy,,NYSAC-Middleweight-160
 17,1914-06-09,1917-01-09,,13,Kid Williams,,IBU-Bantamweight-118
-18,1914-06-15,1917-11-14,,14,Jack Dillon,,NYSAC-Light Heavyweight-175
+18,1914-06-15,1916-10-24,,14,Jack Dillon,,NYSAC-Light Heavyweight-175
 19,1914-07-07,1917-05-28,,15,Freddie Welsh,,IBU-Lightweight-135
 20,1915-01-25,1915-10-18,,16,Tancy Lee,,IBU-Flyweight-112
 21,1915-04-05,1919-07-04,,17,Jess Willard,,IBU-Heavyweight-175+
@@ -3308,3 +3308,4 @@ reign_id,begins,ends,end_reason,champion_id,name,current,title
 3307,1930-10-04,1934-09-18,,71,Panama Al Brown,,WBA-Bantamweight-118
 3308,1932-01-22,1932-06-21,,79,Max Schmeling,,NYSAC-Heavyweight-175+
 3309,2026-11-07,,,1591,Willy Hutchinson,1,WBC-Light Heavyweight-175
+3310,1916-10-24,1917-11-14,,1592,Battling Levinsky,,NYSAC-Light Heavyweight-175
