@@ -58,6 +58,14 @@ const boutData = championBouts(champion, bouts).map((b, i) => {
 });
 const stats = figures(reignData, boutData, today);
 const timeline = reignsTimeline(reignData, boutData, champion.born, today);
+// phones open on the two years up to a couple of months after the champion's last reign or bout, as the weight class
+// pages do (see [weight]/_components/WorldTitleReigns.astro); wider screens open on the whole career
+const latest = [...reignData.map((r) => r.ends ?? today), ...boutData.map((b) => b.date)].sort().at(-1) ?? today;
+const after = new Date(`${latest}T00:00:00Z`);
+after.setUTCMonth(after.getUTCMonth() + 2);
+const phoneEnd = after.toISOString().slice(0, 10) < timeline.full[1] ? after.toISOString().slice(0, 10) : timeline.full[1];
+const phoneStart = new Date(Date.parse(phoneEnd) - 2 * 365.25 * 86400000).toISOString().slice(0, 10);
+const phoneInitial: [string, string] = [phoneStart < timeline.full[0] ? timeline.full[0] : phoneStart, phoneEnd];
 
 // the bouts with transcribed articles, for the archive and the timeline's links
 const archive = featuredBoutPreviews.map((preview) => ({
@@ -135,7 +143,7 @@ const jsonLd = {
 	</section>
 
 	{/* the whole career to start with; zoom in for a closer look */}
-	<TimelineSection model={timeline} initial={timeline.full} />
+	<TimelineSection model={timeline} initial={timeline.full} phoneInitial={phoneInitial} />
 
 	{
 		archive.length > 0 && (
