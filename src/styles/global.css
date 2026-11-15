@@ -201,7 +201,8 @@ summary:hover {
 }
 /* gold-underlined links sit in line with text, so a wash would need padding that knocks them out of line: their
    underline turns to ink instead */
-a.decoration-gold:not(.nav-link):hover {
+a.decoration-gold:not(.nav-link):hover,
+.article-prose a:hover {
 	text-decoration-color: var(--color-ink);
 }
 /* on The Boxing Blade's maroon band, it turns to the band's light text colour instead */
