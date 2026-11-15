@@ -65,6 +65,8 @@ export const Reign = sqliteTable("Reign", {
 	reign_id: integer().primaryKey(),
 	begins: text().notNull(),
 	ends: text(),
+	// why it ended away from the ring, e.g. "stripped"; null where it ended in a bout, or the reason isn't known
+	end_reason: text(),
 	champion_id: integer()
 		.notNull()
 		.references(() => Champion.champion_id),
@@ -98,6 +100,8 @@ export const Reference = sqliteTable("Reference", {
 	publication_date: text().notNull(),
 	bout_id: integer().references(() => Bout.bout_id),
 	reign_id: integer().references(() => Reign.reign_id),
+	// the main reference: the one that confirms the bout or the reign's beginning or end
+	main: integer({ mode: "boolean" }).notNull(),
 	event_date: text().notNull(),
 	link_text: text().notNull(),
 	link: text().notNull(),

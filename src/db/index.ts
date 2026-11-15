@@ -3,7 +3,7 @@ import { group } from "d3-array";
 import * as api from "./api";
 import type { BoutWithTitles } from "./api";
 import { WEIGHT_CLASSES, type WeightClass } from "./types";
-import type { Bout, Boxer, Champion, Title, Reign, Reference } from "../types";
+import type { Bout, Boxer, Champion, EndReason, Title, Reign, Reference } from "../types";
 
 type ChampionRow = Awaited<ReturnType<typeof api.getChampion>>;
 type TitleRow = Awaited<ReturnType<typeof api.getAllTitles>>[number];
@@ -49,6 +49,7 @@ function toReference(reference: ReferenceRow): Reference {
 		publicationDate: reference.publication_date,
 		boutId: reference.bout_id,
 		reignId: reference.reign_id,
+		main: reference.main,
 		eventDate: reference.event_date,
 		link: {
 			text: reference.link_text,
@@ -73,6 +74,7 @@ function toReign(row: ReignRow): Reign {
 		period: {
 			begins: row.Reign.begins,
 			ends: row.Reign.ends,
+			endReason: row.Reign.end_reason as EndReason | null,
 			current: row.Reign.is_current_champion,
 		},
 		champion: toChampion(row.Champion),

@@ -1,7 +1,8 @@
 ---
 import OrgTags from "../../../components/OrgTags.astro";
+import References from "../../../components/References.astro";
 import { tints } from "../../../components/orgTags";
-import { longDate, timelineDecades, type PageReign, type Part, type TimelineEvent } from "./weight";
+import { timelineDecades, type PageReign, type Part, type TimelineEvent } from "./weight";
 
 // The world title events, a decade at a time, oldest first. On wider screens a column per organisation on the left
 // shows when its world title had a champion, and gaps when it was vacant. Static: every decade is in the page, and
@@ -19,7 +20,8 @@ const { weightClass, reigns, events, articles } = Astro.props;
 const { columns, decades } = timelineDecades(reigns, events);
 // the most recent decade is shown first
 const latest = decades.at(-1)?.decade;
-// sources are hidden until "Show references" is ticked; CSS shows them, so no script. Without any, there's no switch
+// sources are hidden until "Show references" is ticked; CSS shows them, so no script. Without any, there's no switch.
+// It shows each event's main reference; the others, which add context, stay folded under it
 const referenced = events.filter((e) => e.references.length > 0).length;
 const style = `[data-decade]{display:none}[data-refs]{display:none}[data-timeline]:has([data-show-refs]:checked) [data-refs]{display:block}${decades.map(({ decade }) => `[data-timeline]:has([value="${decade}"]:checked) [data-decade="${decade}"]{display:block}`).join("")}`;
 // 10px bars 4px apart, placed in their organisation's grid column
@@ -106,26 +108,7 @@ const text = (parts: Part[]) => parts;
 													</a>
 												)}
 											</p>
-											{item.references.length > 0 && (
-												<ul data-refs class="mt-1.5 text-[13px] leading-5.5 text-ink-soft">
-													{item.references.map((ref) => (
-														<li>
-															Source:{" "}
-															<a href={ref.url} target="_blank" rel="noopener" class="underline decoration-gold decoration-2 underline-offset-4">
-																<cite class="not-italic">{ref.headline}</cite>
-																<span class="sr-only">(opens in a new tab)</span>
-															</a>
-															, {ref.publication}
-															{ref.author && `, ${ref.author}`}
-															{ref.date && (
-																<>
-																	, <time datetime={ref.date}>{longDate(ref.date)}</time>
-																</>
-															)}
-														</li>
-													))}
-												</ul>
-											)}
+											{item.references.length > 0 && <References references={item.references} />}
 										</div>
 									))}
 								</div>

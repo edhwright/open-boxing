@@ -53,6 +53,11 @@ export function parseCSV<T extends z.ZodType>(file: string, text: string, schema
 	return parsed.filter((row) => row !== undefined) as z.infer<T>[];
 }
 
+// a problem found by a check across rows, e.g. two main references for one bout
+export function problem(message: string) {
+	problems.push(message);
+}
+
 // stops the build if any file checked so far has a problem, listing every one
 export function assertValid() {
 	if (problems.length) {

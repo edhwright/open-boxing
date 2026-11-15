@@ -2,7 +2,8 @@
 import dayjs from "dayjs";
 import { isChampion, slugify } from "../../../utils";
 import { undisputedTitles } from "../../../undisputed";
-import type { Bout, Reign, Title } from "../../../types";
+import type { Bout, EndReason, Reign, Title } from "../../../types";
+import { reignEndText } from "../../../reignEnds";
 import { nearerEnd, pageReference, type PageReference } from "../../../references";
 
 export type { PageReference };
@@ -28,6 +29,8 @@ export interface PageReign {
 	name: string;
 	begins: string;
 	ends: string | null;
+	// why it ended away from the ring, where known
+	endReason: EndReason | null;
 	// the day it ended, or today
 	to: string;
 	days: number;
@@ -141,6 +144,7 @@ export function pageReigns(reigns: Reign[], bouts: PageBout[], today: string): P
 			name: `${r.champion.name.first} ${r.champion.name.last}`,
 			begins: r.period.begins,
 			ends: r.period.ends,
+			endReason: r.period.endReason,
 			to,
 			days: dayjs(to).diff(r.period.begins, "day"),
 			defences,
@@ -250,36 +254,60 @@ export function holders(weightClass: string, titles: Title[], reigns: PageReign[
 		});
 }
 
-// the longest reigns: one row per champion (their longest) on a weight class page, every reign on a world title page.
-// A row has a stripe per world title held through it: usually one, more when several were held for the same length
-export function longestReigns(reigns: PageReign[], forTitle: boolean) {
-	let ranked: PageReign[];
-	if (forTitle) ranked = [...reigns].sort((a, b) => b.days - a.days);
-	else {
-		const best = new Map<number, PageReign>();
-		for (const r of reigns) if (!best.has(r.championId) || r.days > best.get(r.championId)!.days) best.set(r.championId, r);
-		ranked = [...best.values()].sort((a, b) => b.days - a.days).slice(0, 10);
-	}
-	const heldWith = (r: PageReign) =>
-		forTitle ? [r] : reigns.filter((o) => o.championId === r.championId && Math.abs(o.days - r.days) <= 3 && o.begins < r.to && o.to > r.begins).sort((a, b) => byOrg(a.org, b.org));
+// the longest reigns. On a world title page, every reign. On a weight class page, a champion's world titles at the
+// weight count as one reign while it is unbroken: titles held at the same time, or one taking over from another within
+// a day (e.g. WBA Super, then the IBF, then giving up WBA Super), until the champion holds none. One row per champion
+// (their longest), with a row per world title in it and a stripe per reign
+export function longestReigns(reigns: PageReign[], bouts: PageBout[], forTitle: boolean) {
 	const ms = (iso: string) => dayjs(iso).valueOf();
-	const spanDays = (rs: PageReign[]) => (Math.max(...rs.map((o) => ms(o.to))) - Math.min(...rs.map((o) => ms(o.begins)))) / 86400000;
-	const maxDays = Math.max(1, ...ranked.map((r) => spanDays(heldWith(r))));
+	type Run = { championId: number; name: string; begins: string; to: string; ends: string | null; parts: PageReign[] };
+	const runs: Run[] = [];
+	if (forTitle) for (const r of reigns) runs.push({ championId: r.championId, name: r.name, begins: r.begins, to: r.to, ends: r.ends, parts: [r] });
+	else {
+		const byChampion = new Map<number, PageReign[]>();
+		for (const r of reigns) byChampion.set(r.championId, [...(byChampion.get(r.championId) ?? []), r]);
+		for (const own of byChampion.values()) {
+			let run: Run | null = null;
+			for (const r of [...own].sort((x, y) => x.begins.localeCompare(y.begins))) {
+				if (run && dayjs(r.begins).diff(run.to, "day") <= 1) {
+					run.parts.push(r);
+					if (r.to > run.to) run.to = r.to;
+					run.ends = run.parts.some((p) => !p.ends) ? null : run.to;
+				} else runs.push((run = { championId: r.championId, name: r.name, begins: r.begins, to: r.to, ends: r.ends, parts: [r] }));
+			}
+		}
+	}
+	const days = (r: Run) => dayjs(r.to).diff(r.begins, "day");
+	let ranked = runs.sort((x, y) => days(y) - days(x));
+	if (!forTitle) ranked = ranked.filter((r, i) => ranked.findIndex((o) => o.championId === r.championId) === i).slice(0, 10);
+	// a successful defence: a world title bout won by the champion, for a title they held going into it. A bout for
+	// two of their titles is one defence
+	const defences = (r: Run) =>
+		bouts.filter(
+			(b) =>
+				winnerOf(b)?.id === r.championId &&
+				r.parts.some((p) => b.orgs.some((o) => o.abbreviation === p.org.abbreviation) && b.date > p.begins && b.date <= p.to),
+		).length;
+	const maxDays = Math.max(1, ...ranked.map(days));
 	return ranked.map((r, i) => {
-		const group = heldWith(r);
-		const start = Math.min(...group.map((o) => ms(o.begins)));
+		const parts = [...r.parts].sort((x, y) => byOrg(x.org, y.org) || x.begins.localeCompare(y.begins));
+		// a row per world title: a title won back within the reign goes on the same row
+		const rows = [...new Set(parts.map((p) => p.org.abbreviation))];
+		const yearSpan = `${dayjs(r.begins).year()}–${r.ends ? dayjs(r.ends).year() : "present"}`;
 		return {
 			rank: i + 1,
 			championId: r.championId,
 			name: r.name,
-			orgs: group.map((o) => o.org),
-			years: span(r),
+			orgs: [...new Map(parts.map((p) => [p.org.abbreviation, p.org])).values()],
+			years: yearSpan,
 			length: lengthOf(r.begins, r.to),
-			defences: plural(r.defences, "successful defence"),
-			stripes: group.map((o) => ({
+			defences: plural(forTitle ? r.parts[0].defences : defences(r), "successful defence"),
+			rows: rows.length,
+			stripes: parts.map((o) => ({
 				org: o.org.abbreviation,
+				row: rows.indexOf(o.org.abbreviation),
 				title: `${o.org.short}, ${span(o)}`,
-				left: Math.round(((ms(o.begins) - start) / 86400000 / maxDays) * 1000) / 10,
+				left: Math.round(((ms(o.begins) - ms(r.begins)) / 86400000 / maxDays) * 1000) / 10,
 				width: Math.max(0.5, Math.round((o.days / maxDays) * 1000) / 10),
 			})),
 		};
@@ -369,7 +397,8 @@ export function timelineEvents(weightClass: string, reigns: PageReign[], bouts: 
 		for (const r of reigns) {
 			const date = r[kind];
 			if (!date || carried[kind].has(r) || bouts.some((b) => b.date === date && b.orgs.some((o) => o.abbreviation === r.org.abbreviation))) continue;
-			const k = `${date}:${r.championId}`;
+			// titles that ended for different reasons get a line each
+			const k = `${date}:${r.championId}:${kind === "ends" ? r.endReason : ""}`;
 			if (!groups.has(k)) groups.set(k, { date, reign: r, orgs: [], references: [] });
 			const g = groups.get(k)!;
 			g.orgs.push(r.org);
@@ -383,7 +412,11 @@ export function timelineEvents(weightClass: string, reigns: PageReign[], bouts: 
 			const text =
 				kind === "begins"
 					? ` becomes ${the(names)} ${weightClass.toLowerCase()} world champion`
-					: ` vacates ${the(names)} ${weightClass.toLowerCase()} world ${orgs.length === 1 ? "title" : "titles"}`;
+					: (() => {
+							const boxed = bouts.some((b) => b.date === g.date && (b.a.id === g.reign.championId || b.b.id === g.reign.championId));
+							const end = reignEndText(g.reign.endReason, orgs.length, (noun) => `${the(names)} ${weightClass.toLowerCase()} world ${noun}`, boxed);
+							return end.startsWith("’") ? end : ` ${end}`;
+						})();
 			// a new champion away from a bout is labelled as one from a bout is, so every change of champion has the label
 			const newChampion = kind === "begins" ? newChampionLabel(orgs, orgs) : null;
 			const event: TimelineEvent = { date: g.date, parts: [name, { text }], orgs, gold: [], newChampion, scheduled: false, isBout: false, references: g.references };

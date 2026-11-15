@@ -1,7 +1,7 @@
 // A champion page's data: the summary, and the reigns and bouts the chart and timeline draw.
 // The chart and timeline run in the browser too, so this imports nothing that reads the database.
 import dayjs from "dayjs";
-import type { Bout, Boxer, Champion, Reign } from "../../../../types";
+import type { Bout, Boxer, Champion, EndReason, Reign } from "../../../../types";
 import { pageReference, type PageReference } from "../../../../references";
 import type { Notes } from "./notes";
 
@@ -18,6 +18,8 @@ export interface ChampionReign {
 	weight: string;
 	begins: string;
 	ends: string | null;
+	// why it ended away from the ring, where known
+	endReason: EndReason | null;
 	// news reports of its beginning or end
 	references: PageReference[];
 }
@@ -90,7 +92,7 @@ const orgOf = (title: Reign["title"]): Org => ({ abbreviation: title.org.name.ab
 const fullName = (champion: Champion) => `${champion.name.first} ${champion.name.last}`;
 
 export function championReigns(reigns: Reign[]): ChampionReign[] {
-	return reigns.map((r) => ({ org: orgOf(r.title), weight: r.title.weight.class, begins: r.period.begins, ends: r.period.ends, references: r.references.map(pageReference) }));
+	return reigns.map((r) => ({ org: orgOf(r.title), weight: r.title.weight.class, begins: r.period.begins, ends: r.period.ends, endReason: r.period.endReason, references: r.references.map(pageReference) }));
 }
 
 export function championBouts(champion: Champion, bouts: Bout[]): ChampionBout[] {

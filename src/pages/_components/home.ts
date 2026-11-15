@@ -1,4 +1,5 @@
 // The home page's data: the current world champions table, upcoming world title bouts and world title changes.
+import { reignEndText } from "../../reignEnds";
 import dayjs from "dayjs";
 import { isChampion, slugify } from "../../utils";
 import type { WeightClassCurrentChampions } from "../../utils";
@@ -161,13 +162,13 @@ export function titleChanges(reigns: Reign[], bouts: Bout[], from: string): Titl
 			changes.push({ date: reign.period.begins, kind: "won", reign, isNew: before?.champion.championId !== reign.champion.championId });
 		}
 		const ends = reign.period.ends;
-		// a reign that ends with no new champion the same day: the title is vacated
+		// a reign that ends with no new champion the same day: given up, taken away or otherwise ended (reignEndText)
 		if (ends && ends >= from && !others.some((r) => r.period.begins === ends)) {
 			changes.push({ date: ends, kind: "vacated", reign, isNew: false });
 		}
 	}
 
-	const key = (c: Change) => [c.date, c.kind, c.reign.champion.championId, c.reign.title.weight.class].join("|");
+	const key = (c: Change) => [c.date, c.kind, c.reign.champion.championId, c.reign.title.weight.class, c.kind === "vacated" ? c.reign.period.endReason : ""].join("|");
 	const grouped = [...Map.groupBy(changes, key).values()];
 	const orgOrder = (c: Change) => homeOrgs.indexOf(c.reign.title.org.name.abbreviation);
 
@@ -185,7 +186,8 @@ export function titleChanges(reigns: Reign[], bouts: Bout[], from: string): Titl
 			const ambiguous = orgs.some((o) => o.abbreviation === "WBAS" || (o.abbreviation === "WBA" && weightClass.startsWith("Super")));
 			const titleName = (noun: string) => (ambiguous ? `the ${names} world ${noun} at ${weightClass}` : `the ${names} ${weightClass} world ${noun}`);
 			if (kind === "vacated") {
-				text = `vacates ${titleName(orgs.length === 1 ? "title" : "titles")}`;
+				const boxed = bouts.some((b) => b.date === date && [b.boxers.boxerA, b.boxers.boxerB].some((x) => isChampion(x) && x.championId === reign.champion.championId));
+				text = reignEndText(reign.period.endReason, orgs.length, titleName, boxed);
 			} else {
 				const bout = bouts.find(
 					(b) =>

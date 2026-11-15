@@ -2,16 +2,18 @@
 	import dayjs from "dayjs";
 	import OrgTags from "../../../../components/OrgTags.svelte";
 	import { orgOrder, type ChampionBout, type ChampionReign, type Org, type Part } from "./champion";
-	import { nearerEnd, type PageReference } from "../../../../references";
+	import { reignEndText } from "../../../../reignEnds";
+	import { nearerEnd, referenceDate, splitReferences, type PageReference } from "../../../../references";
 
 	// The champion's world title events and places in The Ring's annual ratings: a heading for each year, then a row per
 	// date. On wider screens a column per organisation on the left shows the world titles held, its bar running from the
 	// day a reign begins to the day it ends (inclusive) and on through the year headings. The WBA's titles (single, Super,
 	// Regular) share a column, and holding two of an organisation's world titles at once is still one plain bar. The bars
 	// show where reigns begin and end, so only a scheduled bout gets a note. Rendered at build time only: both orders are
-	// in the page, and the Oldest first / Newest first choice (two radio buttons) shows one with CSS, so no JavaScript is sent.
+	// in the page, and the Oldest first / Newest first choice (two radio buttons, newest first to begin with) shows one with CSS, so no JavaScript is sent.
 	// The sources (news reports, being added) are hidden until "Show references" is ticked, also with CSS; without any,
-	// there's no switch. The Ring's annual ratings show until "Show rankings" is unticked: a date, or a whole year, with
+	// there's no switch. It shows each event's main reference, which confirms it; the others, which add context, stay
+	// folded under it. The Ring's annual ratings show until "Show rankings" is unticked: a date, or a whole year, with
 	// nothing else goes with them.
 	interface Props {
 		name: string;
@@ -96,7 +98,14 @@
 			if (r.ends && !list.some((e) => e.date === r.ends && e.ends.includes(k))) {
 				list.push({
 					date: r.ends,
-					text: [self, { text: `’s ${title} world title reign ends` }],
+					text: [
+						self,
+						{
+							text: ((end) => (end.startsWith("’") ? end : ` ${end}`))(
+								reignEndText(r.endReason, 1, (noun) => `${title.startsWith("The ") ? "" : "the "}${title} world ${noun}`, bouts.some((b) => b.date === r.ends)),
+							),
+						},
+					],
 					weight: r.weight,
 					orgs: [r.org],
 					begins: [],
@@ -126,7 +135,6 @@
 	const switchClass = "inline-flex min-h-9 cursor-pointer items-center gap-2.5 px-2.5 text-sm hover:bg-[color-mix(in_srgb,var(--color-ink)_6%,var(--color-cream))]";
 	const hideRatings = "group-has-[[data-show-rankings]:not(:checked)]/timeline:hidden";
 	const referenced = $derived(events.some((e) => e.references.length > 0));
-	const longDate = (iso: string) => `${ordinal(dayjs(iso).date())} ${dayjs(iso).format("MMM YYYY")}`;
 
 	const heldOrgs = $derived(orgOrder.filter((org) => reigns.some((r) => column(r.org.abbreviation) === org)));
 
@@ -181,6 +189,13 @@
 	const beltsWidth = $derived(`${Math.max(0, heldOrgs.length * 14 - 4)}px`);
 </script>
 
+<!-- a source: the headline, linked, then the publication, author and date (as Source.astro on the weight class pages) -->
+{#snippet source(ref: PageReference)}
+	<a href={ref.url} target="_blank" rel="noopener" class="underline decoration-gold decoration-2 underline-offset-4"
+		><cite class="not-italic">{ref.headline}</cite><span class="sr-only"> (opens in a new tab)</span></a
+	>, {ref.publication}{ref.author ? `, ${ref.author}` : ""}{#if ref.date}, <time datetime={ref.date}>{referenceDate(ref.date)}</time>{/if}
+{/snippet}
+
 {#snippet text(parts: Part[])}
 	{#each parts as part}{#if part.href}<a href={part.href} class="font-semibold">{part.text}</a>{:else if part.bold}<span class="font-semibold">{part.text}</span>{:else}{part.text}{/if}{/each}
 {/snippet}
@@ -194,7 +209,7 @@
 				<label
 					class="relative flex min-h-11 cursor-pointer items-center px-2.5 text-muted hover:bg-ink/6 has-checked:font-semibold has-checked:text-ink has-checked:underline has-checked:decoration-gold has-checked:decoration-3 has-checked:underline-offset-6 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus"
 				>
-					<input type="radio" name="timeline-order" value={order.id} checked={order.id === "oldest"} class="sr-only" />{order.label}
+					<input type="radio" name="timeline-order" value={order.id} checked={order.id === "newest"} class="sr-only" />{order.label}
 				</label>
 			{/each}
 		</div>
@@ -221,7 +236,7 @@
 	{/if}
 	{#each orders as order}
 		<ol
-			class={["[--belts:0px]", order.id === "oldest" ? "group-has-[[value=newest]:checked]/timeline:hidden" : "hidden group-has-[[value=newest]:checked]/timeline:block"]}
+			class={["[--belts:0px]", order.id === "newest" ? "group-has-[[value=oldest]:checked]/timeline:hidden" : "hidden group-has-[[value=oldest]:checked]/timeline:block"]}
 			style:--belts={beltsWidth}
 		>
 			{#each order.rows as row}
@@ -274,15 +289,22 @@
 										</p>
 									{/if}
 									{#if item.references.length > 0}
-										<ul class="mt-1.5 hidden text-[13px] leading-5.5 text-ink-soft group-has-[[data-show-refs]:checked]/timeline:block">
-											{#each item.references as ref}
-												<li>
-													Source: <a href={ref.url} target="_blank" rel="noopener" class="underline decoration-gold decoration-2 underline-offset-4"
-														><cite class="not-italic">{ref.headline}</cite><span class="sr-only"> (opens in a new tab)</span></a
-													>, {ref.publication}{ref.author ? `, ${ref.author}` : ""}{#if ref.date}, <time datetime={ref.date}>{longDate(ref.date)}</time>{/if}
-												</li>
+										{@const { main, others } = splitReferences(item.references)}
+										<div class="mt-1.5 hidden text-[13px] leading-5.5 text-ink-soft group-has-[[data-show-refs]:checked]/timeline:block">
+											{#each main as ref}
+												<p>Source: {@render source(ref)}</p>
 											{/each}
-										</ul>
+											{#if others.length > 0}
+												<details class="mt-1">
+													<summary class="-mx-1.5 w-fit cursor-pointer px-1.5 py-0.5 text-muted hover:text-ink"
+														>{others.length} {main.length ? "more " : ""}{others.length === 1 ? "reference" : "references"}</summary
+													>
+													<ul class="mt-1 border-l-2 border-rule pl-3">
+														{#each others as ref}<li class="mt-1 first:mt-0">{@render source(ref)}</li>{/each}
+													</ul>
+												</details>
+											{/if}
+										</div>
 									{/if}
 								</div>
 							{/each}

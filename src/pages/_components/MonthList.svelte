@@ -43,7 +43,7 @@
 					<time datetime={e.date} class="shrink-0 basis-10 text-right text-[13px] tabular-nums leading-6 text-muted max-[860px]:basis-11 max-[860px]:pl-2 max-[860px]:text-left">{e.day}</time>
 					<div class="min-w-0 grow">
 						<p class="text-[15px] leading-6">
-							{#if e.champion}{@render name(e.champion)} {e.text}{:else if e.a && e.b}{@render name(e.a)} v {@render name(e.b)}{/if}
+							{#if e.champion}{@render name(e.champion)}{e.text.startsWith("’") ? "" : " "}{e.text}{:else if e.a && e.b}{@render name(e.a)} v {@render name(e.b)}{/if}
 						</p>
 						<p class="mt-0.5 text-[13px] leading-5.5 text-muted">
 							{e.weight.class} · <OrgTags orgs={e.orgs} gold={e.gold} />

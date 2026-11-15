@@ -1,0 +1,21 @@
+---
+import { referenceDate, type PageReference } from "../references";
+
+// a source as the timelines list it: the headline, linked, then the publication, author and date
+interface Props {
+	reference: PageReference;
+}
+
+const { reference: ref } = Astro.props;
+---
+
+<a href={ref.url} target="_blank" rel="noopener" class="underline decoration-gold decoration-2 underline-offset-4">
+	<cite class="not-italic">{ref.headline}</cite>
+	<span class="sr-only">(opens in a new tab)</span>
+</a>, {ref.publication}{ref.author && `, ${ref.author}`}{
+	ref.date && (
+		<>
+			, <time datetime={ref.date}>{referenceDate(ref.date)}</time>
+		</>
+	)
+}

@@ -9,9 +9,10 @@ import referencesCSV from "../../data/references.csv?raw";
 import rankingsCSV from "../../data/rankings.csv?raw";
 import { z } from "zod";
 import { WeightClassEnum } from "./types";
-import { assertValid, date, id, link, optionalDate, optionalId, org, parseCSV, pounds, title, titles } from "./validate";
+import { assertValid, problem, date, id, link, optionalDate, optionalId, org, parseCSV, pounds, title, titles } from "./validate";
 import * as schema from "./schema";
 import { Bout, BoutTitle, Title, Location, Champion, Reign, Reference, Ranking } from "./schema";
+import { nearerEnd } from "../references";
 
 // SQLite caps the number of bound parameters per statement, so insert in batches
 async function insertAll<T extends SQLiteTable>(db: SqliteRemoteDatabase<typeof schema>, table: T, rows: T["$inferInsert"][]) {
@@ -63,6 +64,8 @@ export default async function seed(db: SqliteRemoteDatabase<typeof schema>) {
 		reign_id: id,
 		begins: date,
 		ends: optionalDate,
+		// why it ended away from the ring; empty where it ended in a bout, or the reason isn't known
+		end_reason: z.enum(["", "vacated", "stripped", "retired", "died", "recess", "elevated", "discontinued"]),
 		champion_id: id,
 		name: z.string(),
 		// "1" for a current reign; empty (or "0") otherwise
@@ -105,12 +108,26 @@ export default async function seed(db: SqliteRemoteDatabase<typeof schema>) {
 		publication_date: optionalDate,
 		bout_id: optionalId,
 		reign_id: optionalId,
+		// "1" for the main reference, which confirms the bout or the reign's beginning or end; empty otherwise
+		main: z.enum(["", "1"]),
 		event_date: date,
 		link_text: z.string(),
 		link_url: link,
 	});
 
 	const referenceRows = parseCSV("references.csv", referencesCSV, ReferenceRow);
+
+	// a bout has at most one main reference, and a reign at most one for its beginning and one for its end (a source
+	// goes with whichever its date is nearer, as on the pages)
+	const reignById = new Map(reignRows.map((r) => [r.reign_id, r]));
+	const mains = new Map<string, string>();
+	for (const r of referenceRows.filter((r) => r.main === "1")) {
+		const reign = reignById.get(r.reign_id);
+		const key = r.bout_id !== "" ? `bout ${r.bout_id}` : reign ? `reign ${r.reign_id} (${nearerEnd({ eventDate: r.event_date }, reign.begins, reign.ends || null)})` : null;
+		if (!key) continue;
+		if (mains.has(key)) problem(`references.csv: ${key} has more than one main reference (${mains.get(key)} and ${r.reference_id})`);
+		else mains.set(key, r.reference_id);
+	}
 
 	// Rankings table
 	const RankingRow = z.object({
@@ -183,6 +200,7 @@ export default async function seed(db: SqliteRemoteDatabase<typeof schema>) {
 			reign_id: Number(r.reign_id),
 			begins: r.begins,
 			ends: r.ends === "" ? null : r.ends,
+			end_reason: r.end_reason === "" ? null : r.end_reason,
 			champion_id: Number(r.champion_id),
 			name: r.name,
 			is_current_champion: r.current === "1",
@@ -235,6 +253,7 @@ export default async function seed(db: SqliteRemoteDatabase<typeof schema>) {
 			publication_date: r.publication_date,
 			bout_id: r.bout_id === "" ? null : Number(r.bout_id),
 			reign_id: r.reign_id === "" ? null : Number(r.reign_id),
+			main: r.main === "1",
 			event_date: r.event_date,
 			link_text: r.link_text,
 			link: r.link_url,

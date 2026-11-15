@@ -39,7 +39,7 @@ const boutFields = [
 ];
 const reignFields = [
 	["reign_id", "The reign's ID"],
-	["period", "begins and ends, as YYYY-MM-DD (ends is null if the reign is still going), and current (true if it is still going)"],
+	["period", "begins and ends, as YYYY-MM-DD (ends is null if the reign is still going); endReason, why it ended away from the ring (vacated, stripped, retired, died, recess, elevated or discontinued; null where it ended in a bout or the reason isn't known); and current (true if it is still going)"],
 	["champion", "The champion: championId, name and born"],
 	["title", "The world title: its weight class (with the limit during the reign), its organisation and whether it is still contested"],
 ];
