@@ -286,29 +286,28 @@ const articles = Object.fromEntries(archive.map((a) => [a.date, { href: a.href, 
 				</h2>
 				<ol>
 					{ranked.map((k) => (
-						<li class="grid grid-cols-[24px_280px_minmax(0,1fr)] items-center gap-3 border-b border-rule py-2.5 last:border-b-0 max-[760px]:grid-cols-[24px_150px_minmax(0,1fr)]">
+						<li class="grid grid-cols-[24px_280px_minmax(0,1fr)] items-center gap-x-3 gap-y-1 border-b border-rule py-2.5 last:border-b-0 max-[760px]:grid-cols-[24px_150px_minmax(0,1fr)]">
 							<span class="text-right text-xs tabular-nums leading-5 text-[#8a8a7e]">{k.rank}</span>
 							<span class="min-w-0 text-sm">
 								<a href={`/champions/${k.championId}/`} class="font-semibold">
 									{k.name}
 								</a>
 								<span class="block text-xs leading-5 text-muted">
-									<OrgTags orgs={k.orgs} /> {k.years}
+									<OrgTags orgs={k.orgs} />
 								</span>
 							</span>
-							<span class="min-w-0">
-								<span aria-hidden="true" class="relative block" style={`height: ${k.rows * 12 - 2}px`}>
-									{k.stripes.map((st) => (
-										<span
-											title={st.title}
-											class:list={["absolute h-2.5 rounded-r-[3px] shadow-[inset_0_0_0_1px_rgb(26_26_23/0.25)]", stripeTints[st.org]]}
-											style={`top: ${st.row * 12}px; left: ${st.left}%; width: ${st.width}%`}
-										/>
-									))}
-								</span>
-								<span class="mt-1 block text-xs text-muted">
-									{k.length} · {k.defences}
-								</span>
+							<span aria-hidden="true" class="relative block min-w-0" style={`height: ${k.rows * 12 - 2}px`}>
+								{k.stripes.map((st) => (
+									<span
+										title={st.title}
+										class:list={["absolute h-2.5 rounded-r-[3px] shadow-[inset_0_0_0_1px_rgb(26_26_23/0.25)]", stripeTints[st.org]]}
+										style={`top: ${st.row * 12}px; left: ${st.left}%; width: ${st.width}%`}
+									/>
+								))}
+							</span>
+							<span class="col-start-2 self-baseline text-xs leading-5 text-muted">{k.years}</span>
+							<span class="min-w-0 self-baseline text-xs leading-5 text-muted">
+								{k.length} · {k.defences}
 							</span>
 						</li>
 					))}
