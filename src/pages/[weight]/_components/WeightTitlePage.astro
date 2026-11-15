@@ -51,7 +51,7 @@ const lanes = forTitle
 			[...new Map(reigns.map((r) => [r.org.abbreviation, r.org])).values()].sort((a, b) => orgOrder.indexOf(a.abbreviation) - orgOrder.indexOf(b.abbreviation)),
 			weightClass,
 		);
-const ranked = longestReigns(reigns, forTitle);
+const ranked = longestReigns(reigns, bouts, forTitle);
 const stripeTints: Record<string, string> = {
 	IBU: "bg-ibu-tint",
 	NYSAC: "bg-nysac-tint",
@@ -297,12 +297,12 @@ const articles = Object.fromEntries(archive.map((a) => [a.date, { href: a.href, 
 								</span>
 							</span>
 							<span class="min-w-0">
-								<span aria-hidden="true" class="relative block" style={`height: ${k.stripes.length * 12 - 2}px`}>
-									{k.stripes.map((st, i) => (
+								<span aria-hidden="true" class="relative block" style={`height: ${k.rows * 12 - 2}px`}>
+									{k.stripes.map((st) => (
 										<span
 											title={st.title}
 											class:list={["absolute h-2.5 rounded-r-[3px] shadow-[inset_0_0_0_1px_rgb(26_26_23/0.25)]", stripeTints[st.org]]}
-											style={`top: ${i * 12}px; left: ${st.left}%; width: ${st.width}%`}
+											style={`top: ${st.row * 12}px; left: ${st.left}%; width: ${st.width}%`}
 										/>
 									))}
 								</span>
