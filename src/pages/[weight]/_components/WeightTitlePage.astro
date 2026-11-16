@@ -287,7 +287,7 @@ const articles = Object.fromEntries(archive.map((a) => [a.date, { href: a.href, 
 				</h2>
 				<ol>
 					{ranked.map((k) => (
-						// phones: the name and belts, then the years and length, then the bars across the full width
+						// phones: the name and belts, then the years and length, then the bars, all lined up after the rank
 						<li class="grid grid-cols-[24px_280px_minmax(0,1fr)] items-center gap-x-3 gap-y-1 border-b border-rule py-2.5 last:border-b-0 max-[760px]:grid-cols-[24px_minmax(0,1fr)]">
 							<span class="text-right text-xs tabular-nums leading-5 text-[#8a8a7e]">{k.rank}</span>
 							<span class="min-w-0 text-sm">
@@ -298,7 +298,7 @@ const articles = Object.fromEntries(archive.map((a) => [a.date, { href: a.href, 
 									<OrgTags orgs={k.orgs} />
 								</span>
 							</span>
-							<span aria-hidden="true" class="relative block min-w-0 max-[760px]:col-span-full max-[760px]:row-start-3 max-[760px]:mt-1" style={`height: ${k.rows * 12 - 2}px`}>
+							<span aria-hidden="true" class="relative block min-w-0 max-[760px]:col-start-2 max-[760px]:row-start-3 max-[760px]:mt-1" style={`height: ${k.rows * 12 - 2}px`}>
 								{k.stripes.map((st) => (
 									<span
 										title={st.title}
