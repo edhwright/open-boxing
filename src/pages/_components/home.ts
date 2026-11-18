@@ -104,8 +104,8 @@ const person = (boxer: Bout["boxers"]["boxerA"]): Person =>
 
 const weightLink = (weightClass: string) => ({ class: weightClass, href: `/${slugify(weightClass)}/` });
 
-const orgsOf = (titles: Title[]) =>
-	titles.filter((t) => homeOrgs.includes(t.org.name.abbreviation)).map((t) => ({ abbreviation: t.org.name.abbreviation, short: t.org.name.short }));
+// every world title a bout is for, the WBA Regular title included, though it has no column in the champions table
+const orgsOf = (titles: Title[]) => titles.map((t) => ({ abbreviation: t.org.name.abbreviation, short: t.org.name.short }));
 
 export function upcomingBouts(bouts: Bout[]): UpcomingBout[] {
 	return bouts
@@ -148,7 +148,9 @@ export interface TitleChange {
 // changes to the home page's world titles from `from` to today, newest first: one line per champion, day, weight class
 // and kind of change, listing every world title involved
 export function titleChanges(reigns: Reign[], bouts: Bout[], from: string): TitleChange[] {
-	const home = reigns.filter((r) => homeOrgs.includes(r.title.org.name.abbreviation));
+	// the table's world titles and the WBA Regular title, which has no column but still changes hands
+	const changeOrgs = ["WBA", "WBAS", "WBAR", "WBC", "IBF", "WBO", "RING"];
+	const home = reigns.filter((r) => changeOrgs.includes(r.title.org.name.abbreviation));
 	const byTitle = (r: Reign) => `${r.title.org.name.abbreviation}-${r.title.weight.class}`;
 	const titleReigns = Map.groupBy(home, byTitle);
 
@@ -170,7 +172,7 @@ export function titleChanges(reigns: Reign[], bouts: Bout[], from: string): Titl
 
 	const key = (c: Change) => [c.date, c.kind, c.reign.champion.championId, c.reign.title.weight.class, c.kind === "vacated" ? c.reign.period.endReason : ""].join("|");
 	const grouped = [...Map.groupBy(changes, key).values()];
-	const orgOrder = (c: Change) => homeOrgs.indexOf(c.reign.title.org.name.abbreviation);
+	const orgOrder = (c: Change) => changeOrgs.indexOf(c.reign.title.org.name.abbreviation);
 
 	return grouped
 		.map((group) => {
