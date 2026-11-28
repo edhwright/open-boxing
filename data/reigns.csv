@@ -2991,7 +2991,7 @@ reign_id,begins,ends,end_reason,champion_id,name,current,title
 2990,2020-02-29,2021-03-13,,1130,Roman Gonzalez,,WBAS-Super Flyweight-115
 2991,2020-03-01,2024-11-16,,1354,Knockout CP Freshmart,,WBAS-Minimumweight-105
 2992,2020-03-03,2020-06-23,,1460,Andrew Moloney,,WBAR-Super Flyweight-115
-2993,2020-06-23,2023-06-23,,1461,Joshua Franco,,WBAR-Super Flyweight-115
+2993,2020-06-23,2022-08-11,elevated,1461,Joshua Franco,,WBAR-Super Flyweight-115
 2994,2020-08-01,2021-01-23,,1462,Angelo Leo,,WBO-Super Bantamweight-122
 2995,2020-09-06,2021-01-29,,1463,Yordenis Ugas,,WBAR-Welterweight-147
 2996,2020-09-26,2022-07-02,,1376,Mairis Briedis,,IBF-Cruiserweight-200
@@ -3022,7 +3022,7 @@ reign_id,begins,ends,end_reason,champion_id,name,current,title
 3021,2021-02-20,2021-12-21,,1418,Victorio Saludar,,WBAR-Minimumweight-105
 3022,2021-02-20,2022-04-30,,1355,Oscar Valdez,,WBC-Super Featherweight-130
 3023,2021-02-27,2022-07-01,,1472,Rene Mark Cuarto,,IBF-Minimumweight-105
-3024,2021-03-13,2022-08-11,,1258,Juan Francisco Estrada,,WBAS-Super Flyweight-115
+3024,2021-03-13,2022-08-11,stripped,1258,Juan Francisco Estrada,,WBAS-Super Flyweight-115
 3025,2021-03-20,2023-05-27,,1473,Lawrence Okolie,,WBO-Cruiserweight-200
 3026,2021-04-10,2022-06-18,,1474,Joe Smith Jr,,WBO-Light Heavyweight-175
 3027,2021-04-30,2023-12-16,,1475,Sunny Edwards,,IBF-Flyweight-112
@@ -3107,10 +3107,10 @@ reign_id,begins,ends,end_reason,champion_id,name,current,title
 3106,2023-05-20,2023-12-13,,1464,Junto Nakatani,,WBO-Super Flyweight-115
 3107,2023-05-27,2024-11-16,,1510,Chris Billam-Smith,,WBO-Cruiserweight-200
 3108,2023-05-27,2023-10-17,,1477,Leigh Wood,,WBAR-Featherweight-126
-3109,2023-05-27,,,1511,Oscar Collazo,1,WBO-Minimumweight-105
+3109,2023-05-27,2026-11-02,vacated,1511,Oscar Collazo,,WBO-Minimumweight-105
 3110,2023-06-10,2026-01-31,,1454,Teofimo Lopez,,WBO-Super Lightweight-140
 3111,2023-06-10,2026-01-31,,1454,Teofimo Lopez,,RING-Super Lightweight-140
-3112,2023-06-24,2024-07-07,,1199,Kazuto Ioka,,WBAR-Super Flyweight-115
+3112,2023-06-24,2024-07-07,,1199,Kazuto Ioka,,WBA-Super Flyweight-115
 3113,2023-07-01,2023-10-14,,1512,Vincenzo Gualtieri,,IBF-Middleweight-160
 3114,2023-07-25,,,1286,Naoya Inoue,1,WBC-Super Bantamweight-122
 3115,2023-07-25,,,1286,Naoya Inoue,1,WBO-Super Bantamweight-122
@@ -3165,7 +3165,7 @@ reign_id,begins,ends,end_reason,champion_id,name,current,title
 3164,2024-06-29,2026-06-15,vacated,1488,Jesse Rodriguez,,RING-Super Flyweight-115
 3165,2024-06-29,2026-06-09,vacated,1488,Jesse Rodriguez,,WBC-Super Flyweight-115
 3166,2024-07-06,2024-11-02,,1535,Robson Conceicao,,WBC-Super Featherweight-130
-3167,2024-07-07,2025-11-22,,1489,Fernando Martinez,,WBAR-Super Flyweight-115
+3167,2024-07-07,2025-11-22,,1489,Fernando Martinez,,WBA-Super Flyweight-115
 3168,2024-07-12,2026-06-30,discontinued,1536,Muslim Gadzhimagomedov,,WBA-Bridgerweight-224
 3169,2024-07-20,,,1537,Anthony Olascuaga,1,WBO-Flyweight-112
 3170,2024-07-28,,,1447,Pedro Taduran,1,IBF-Minimumweight-105
@@ -3237,7 +3237,7 @@ reign_id,begins,ends,end_reason,champion_id,name,current,title
 3236,2025-09-14,2026-06-01,vacated,1561,Ryusei Matsumoto,,WBAR-Minimumweight-105
 3237,2025-09-14,,,1562,Christian Medina,1,WBO-Bantamweight-118
 3238,2025-11-17,2026-05-09,,1563,Fabio Wardley,,WBO-Heavyweight-200+
-3239,2025-11-22,2026-06-10,vacated,1488,Jesse Rodriguez,,WBAR-Super Flyweight-115
+3239,2025-11-22,2026-06-10,vacated,1488,Jesse Rodriguez,,WBA-Super Flyweight-115
 3240,2025-11-22,,,1564,Abdullah Mason,1,WBO-Lightweight-135
 3241,2025-11-22,,,1449,Devin Haney,1,WBO-Welterweight-147
 3242,2025-11-24,,,1506,Takuma Inoue,1,WBC-Bantamweight-118
@@ -3275,7 +3275,7 @@ reign_id,begins,ends,end_reason,champion_id,name,current,title
 3274,2026-05-31,2026-06-13,,1551,Antonio Vargas,,WBA-Bantamweight-118
 3275,2026-06-06,,,1460,Andrew Moloney,1,IBF-Super Flyweight-115
 3276,2026-06-13,2026-07-10,,1488,Jesse Rodriguez,,WBA-Bantamweight-118
-3277,2026-06-13,,,1577,David Jimenez,1,WBAR-Super Flyweight-115
+3277,2026-06-13,,,1577,David Jimenez,1,WBA-Super Flyweight-115
 3278,2026-06-24,,,1534,Liam Paro,1,IBF-Welterweight-147
 3279,2026-06-27,,,1519,Jaron Ennis,1,WBA-Super Welterweight-154
 3280,2026-06-27,,,1578,Agit Kabayel,1,WBC-Heavyweight-200+
@@ -3309,3 +3309,6 @@ reign_id,begins,ends,end_reason,champion_id,name,current,title
 3308,1932-01-22,1932-06-21,,79,Max Schmeling,,NYSAC-Heavyweight-175+
 3309,2026-11-07,,,1591,Willy Hutchinson,1,WBC-Light Heavyweight-175
 3310,1916-10-24,1917-11-14,,1592,Battling Levinsky,,NYSAC-Light Heavyweight-175
+3311,2026-11-02,,,1561,Ryusei Matsumoto,1,WBO-Minimumweight-105
+3312,2026-11-27,,,1593,Andy Cruz,1,IBF-Lightweight-135
+3313,2022-08-11,2023-06-23,stripped,1461,Joshua Franco,,WBA-Super Flyweight-115
