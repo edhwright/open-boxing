@@ -7271,7 +7271,7 @@ bout_id,date,boxer_a_champion_id,boxer_a_name,boxer_b_champion_id,boxer_b_name,s
 7271,2026-11-07,,Joshua Buatsi,1591,Willy Hutchinson,FINISHED,BOXER B,UD,12,12,Light Heavyweight,175,WBC-Light Heavyweight-175,7,
 7272,2026-11-14,1537,Anthony Olascuaga,,Yuberjen Martinez,FINISHED,BOXER A,UD,12,12,Flyweight,112,WBO-Flyweight-112,,
 7273,2026-11-26,1479,Masamichi Yabuki,,Miel Fajardo,FINISHED,BOXER A,UD,12,12,Flyweight,112,IBF-Flyweight-112,,
-7274,2026-11-28,1578,Agit Kabayel,,Nelson Hysa,SCHEDULED,,,,12,Heavyweight,200+,WBC-Heavyweight-200+,,
+7274,2026-11-28,1578,Agit Kabayel,,Nelson Hysa,FINISHED,BOXER A,TKO,2,12,Heavyweight,200+,WBC-Heavyweight-200+,,
 7275,2026-11-29,1380,Kenshiro Teraji,,Jassiel Ramon Amador Gamez,SCHEDULED,,,,12,Super Flyweight,115,WBO-Super Flyweight-115,,
 7276,2026-12-05,1392,David Benavidez,1587,Michal Cieslak,SCHEDULED,,,,12,Cruiserweight,200,"WBC-Cruiserweight-200,WBO-Cruiserweight-200",,
 7277,2026-12-12,1394,Dmitry Bivol,1424,Callum Smith,SCHEDULED,,,,12,Light Heavyweight,175,"WBAS-Light Heavyweight-175,IBF-Light Heavyweight-175,WBO-Light Heavyweight-175,RING-Light Heavyweight-175",,
