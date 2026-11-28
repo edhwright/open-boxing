@@ -31,7 +31,7 @@ title_id,org_full_name,org_short_name,org_abbreviation,active,weight_class,lates
 30,World Boxing Association,WBA,WBA,1,Featherweight,126
 31,World Boxing Association,WBA,WBA,0,Super Bantamweight,122
 32,World Boxing Association,WBA,WBA,1,Bantamweight,118
-33,World Boxing Association,WBA,WBA,0,Super Flyweight,115
+33,World Boxing Association,WBA,WBA,1,Super Flyweight,115
 34,World Boxing Association,WBA,WBA,0,Flyweight,112
 35,World Boxing Association,WBA,WBA,1,Light Flyweight,108
 36,World Boxing Association,WBA,WBA,0,Minimumweight,105
@@ -48,7 +48,7 @@ title_id,org_full_name,org_short_name,org_abbreviation,active,weight_class,lates
 47,World Boxing Association Regular,WBA Regular,WBAR,0,Featherweight,126
 48,World Boxing Association Regular,WBA Regular,WBAR,0,Super Bantamweight,122
 49,World Boxing Association Regular,WBA Regular,WBAR,1,Bantamweight,118
-50,World Boxing Association Regular,WBA Regular,WBAR,1,Super Flyweight,115
+50,World Boxing Association Regular,WBA Regular,WBAR,0,Super Flyweight,115
 51,World Boxing Association Regular,WBA Regular,WBAR,1,Flyweight,112
 52,World Boxing Association Regular,WBA Regular,WBAR,1,Light Flyweight,108
 53,World Boxing Association Regular,WBA Regular,WBAR,1,Minimumweight,105
