@@ -3290,7 +3290,7 @@ reign_id,begins,ends,end_reason,champion_id,name,current,title
 3289,2026-08-29,,,1583,Filip Hrgovic,1,IBF-Heavyweight-200+
 3290,2026-09-02,2026-09-30,,1585,Daiya Kira,,WBA-Light Flyweight-108
 3291,2026-09-02,,,1584,Takeshi Ishii,1,WBAR-Minimumweight-105
-3292,2026-09-08,,,1586,Elnur Samedov,1,WBAR-Super Featherweight-130
+3292,2026-09-08,2026-12-13,,1586,Elnur Samedov,,WBAR-Super Featherweight-130
 3293,2026-09-08,,,1532,Anthony Cacace,1,WBAS-Super Featherweight-130
 3294,2026-09-14,2026-12-05,,1587,Michal Cieslak,,WBC-Cruiserweight-200
 3295,2026-09-27,,,1588,Ricardo Malajika,1,WBC-Super Flyweight-115
@@ -3315,3 +3315,4 @@ reign_id,begins,ends,end_reason,champion_id,name,current,title
 3316,2026-12-05,,,1392,David Benavidez,1,WBC-Cruiserweight-200
 3317,2026-12-11,,,1344,Anthony Joshua,1,WBAS-Heavyweight-200+
 3318,2026-12-12,,,1594,Sharabutdin Ataev,1,WBAR-Light Heavyweight-175
+3319,2026-12-13,,,1595,Liam Wilson,1,WBAR-Super Featherweight-130

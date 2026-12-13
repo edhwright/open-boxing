@@ -7274,12 +7274,12 @@ bout_id,date,boxer_a_champion_id,boxer_a_name,boxer_b_champion_id,boxer_b_name,s
 7274,2026-11-28,1578,Agit Kabayel,,Nelson Hysa,FINISHED,BOXER A,TKO,2,12,Heavyweight,200+,WBC-Heavyweight-200+,,
 7275,2026-11-29,1380,Kenshiro Teraji,,Jassiel Ramon Amador Gamez,FINISHED,BOXER A,TKO,5,12,Super Flyweight,115,WBO-Super Flyweight-115,,
 7276,2026-12-05,1392,David Benavidez,1587,Michal Cieslak,FINISHED,BOXER A,TKO,3,12,Cruiserweight,200,"WBAS-Cruiserweight-200,WBC-Cruiserweight-200,WBO-Cruiserweight-200",,
-7277,2026-12-12,1394,Dmitry Bivol,1424,Callum Smith,FINISHED,BOXER A,UD,12,12,Light Heavyweight,175,"WBAS-Light Heavyweight-175,IBF-Light Heavyweight-175,WBO-Light Heavyweight-175,RING-Light Heavyweight-175",,"UMMC Arena, Ekaterinburg, Russia"
+7277,2026-12-12,1394,Dmitry Bivol,1424,Callum Smith,FINISHED,BOXER A,UD,12,12,Light Heavyweight,175,"WBAS-Light Heavyweight-175,IBF-Light Heavyweight-175,WBO-Light Heavyweight-175,RING-Light Heavyweight-175",,
 7278,2027-01-23,,Jacob Bank,1497,Zhanibek Alimkhanuly,SCHEDULED,,,,12,Super Middleweight,168,WBO-Super Middleweight-168,,
 7279,2026-11-26,1584,Takeshi Ishii,,Zyvyr Medecilo,FINISHED,BOXER A,UD,12,12,Minimumweight,105,WBAR-Minimumweight-105,,
-7280,2026-12-11,1335,Tyson Fury,1344,Anthony Joshua,FINISHED,BOXER B,MD,12,12,Heavyweight,200+,WBAS-Heavyweight-200+,,"Principality Stadium, Cardiff, Wales, United Kingdom"
-7281,2026-12-13,1284,Erislandy Lara,1514,Tim Tszyu,SCHEDULED,,,,12,Middleweight,160,WBAR-Middleweight-160,,
-7282,2026-12-13,1586,Elnur Samedov,,Liam Wilson,SCHEDULED,,,,12,Super Featherweight,130,WBAR-Super Featherweight-130,,
+7280,2026-12-11,1335,Tyson Fury,1344,Anthony Joshua,FINISHED,BOXER B,MD,12,12,Heavyweight,200+,WBAS-Heavyweight-200+,,
+7281,2026-12-13,1284,Erislandy Lara,1514,Tim Tszyu,FINISHED,BOXER A,KO,10,12,Middleweight,160,WBAR-Middleweight-160,,
+7282,2026-12-13,1586,Elnur Samedov,1595,Liam Wilson,FINISHED,BOXER B,TKO,2,12,Super Featherweight,130,WBAR-Super Featherweight-130,,
 7283,2026-12-19,1532,Anthony Cacace,1533,Nick Ball,SCHEDULED,,,,12,Super Featherweight,130,WBAS-Super Featherweight-130,,
 7284,2026-12-19,1449,Devin Haney,1534,Liam Paro,SCHEDULED,,,,12,Welterweight,147,"WBO-Welterweight-147,IBF-Welterweight-147",,
 7285,2027-02-27,1519,Jaron Ennis,1571,Josh Kelly,SCHEDULED,,,,12,Super Welterweight,154,"WBA-Super Welterweight-154,WBO-Super Welterweight-154,IBF-Super Welterweight-154",,
@@ -7295,5 +7295,5 @@ bout_id,date,boxer_a_champion_id,boxer_a_name,boxer_b_champion_id,boxer_b_name,s
 7295,2026-11-29,1577,David Jimenez,1522,Seigo Yuri Akui,FINISHED,BOXER A,UD,12,12,Super Flyweight,115,WBA-Super Flyweight-115,,
 7296,2027-01-09,1511,Oscar Collazo,,Joey Canoy,SCHEDULED,,,,12,Minimumweight,105,"WBAS-Minimumweight-105,RING-Minimumweight-105",,
 7297,2027-01-11,1542,Shokichi Iwata,1550,Rene Santiago,SCHEDULED,,,,12,Light Flyweight,108,"WBC-Light Flyweight-108,WBAS-Light Flyweight-108,WBO-Light Flyweight-108",,
-7298,2027-02-06,1572,Ryan Garcia,1454,Teofimo Lopez,SCHEDULED,,,,12,Welterweight,147,WBC-Welterweight-147,,"MGM Grand, Grand Garden Arena, Las Vegas, Nevada, USA"
-7299,2026-12-12,,Albert Ramirez,1594,Sharabutdin Ataev,FINISHED,BOXER B,TKO,12,12,Light Heavyweight,175,WBAR-Light Heavyweight-175,,"UMMC Arena, Ekaterinburg, Russia"
+7298,2027-02-06,1572,Ryan Garcia,1454,Teofimo Lopez,SCHEDULED,,,,12,Welterweight,147,WBC-Welterweight-147,,
+7299,2026-12-12,,Albert Ramirez,1594,Sharabutdin Ataev,FINISHED,BOXER B,TKO,12,12,Light Heavyweight,175,WBAR-Light Heavyweight-175,,
