@@ -7274,7 +7274,7 @@ bout_id,date,boxer_a_champion_id,boxer_a_name,boxer_b_champion_id,boxer_b_name,s
 7274,2026-11-28,1578,Agit Kabayel,,Nelson Hysa,FINISHED,BOXER A,TKO,2,12,Heavyweight,200+,WBC-Heavyweight-200+,,
 7275,2026-11-29,1380,Kenshiro Teraji,,Jassiel Ramon Amador Gamez,FINISHED,BOXER A,TKO,5,12,Super Flyweight,115,WBO-Super Flyweight-115,,
 7276,2026-12-05,1392,David Benavidez,1587,Michal Cieslak,FINISHED,BOXER A,TKO,3,12,Cruiserweight,200,"WBAS-Cruiserweight-200,WBC-Cruiserweight-200,WBO-Cruiserweight-200",,
-7277,2026-12-12,1394,Dmitry Bivol,1424,Callum Smith,SCHEDULED,,,,12,Light Heavyweight,175,"WBAS-Light Heavyweight-175,IBF-Light Heavyweight-175,WBO-Light Heavyweight-175,RING-Light Heavyweight-175",,
+7277,2026-12-12,1394,Dmitry Bivol,1424,Callum Smith,FINISHED,BOXER A,UD,12,12,Light Heavyweight,175,"WBAS-Light Heavyweight-175,IBF-Light Heavyweight-175,WBO-Light Heavyweight-175,RING-Light Heavyweight-175",,"UMMC Arena, Ekaterinburg, Russia"
 7278,2027-01-23,,Jacob Bank,1497,Zhanibek Alimkhanuly,SCHEDULED,,,,12,Super Middleweight,168,WBO-Super Middleweight-168,,
 7279,2026-11-26,1584,Takeshi Ishii,,Zyvyr Medecilo,FINISHED,BOXER A,UD,12,12,Minimumweight,105,WBAR-Minimumweight-105,,
 7280,2026-12-11,1335,Tyson Fury,1344,Anthony Joshua,FINISHED,BOXER B,MD,12,12,Heavyweight,200+,WBAS-Heavyweight-200+,,"Principality Stadium, Cardiff, Wales, United Kingdom"
@@ -7296,3 +7296,4 @@ bout_id,date,boxer_a_champion_id,boxer_a_name,boxer_b_champion_id,boxer_b_name,s
 7296,2027-01-09,1511,Oscar Collazo,,Joey Canoy,SCHEDULED,,,,12,Minimumweight,105,"WBAS-Minimumweight-105,RING-Minimumweight-105",,
 7297,2027-01-11,1542,Shokichi Iwata,1550,Rene Santiago,SCHEDULED,,,,12,Light Flyweight,108,"WBC-Light Flyweight-108,WBAS-Light Flyweight-108,WBO-Light Flyweight-108",,
 7298,2027-02-06,1572,Ryan Garcia,1454,Teofimo Lopez,SCHEDULED,,,,12,Welterweight,147,WBC-Welterweight-147,,"MGM Grand, Grand Garden Arena, Las Vegas, Nevada, USA"
+7299,2026-12-12,,Albert Ramirez,1594,Sharabutdin Ataev,FINISHED,BOXER B,TKO,12,12,Light Heavyweight,175,WBAR-Light Heavyweight-175,,"UMMC Arena, Ekaterinburg, Russia"
